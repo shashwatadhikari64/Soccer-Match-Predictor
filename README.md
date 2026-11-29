@@ -83,24 +83,3 @@ Predicted Premier League 2025/26 table (1 = champion):
 ├── ...
 └── eng1_2023-24.csv
 ```
-
-## Known limitations
-
-Read these before trusting the output.
-
-- **The 2024/25 season is skipped.** The model predicts 2025/26 straight from 2023/24 data, so it ignores everything that happened in the season in between.
-- **The club list is wrong.** The script starts from the 20 clubs in 2023/24 and adds Leeds United and Sunderland, which gives 22. Luton and Sheffield United weren't in the 2025/26 league, but they stay in the list. The script then cuts back to 20 by dropping the two clubs with the worst predicted positions. Those may not be Luton and Sheffield United.
-- **Team names must match exactly.** The source data uses short names like `Man City` and `Nott'm Forest`. If a promoted club is spelled differently in the data (for example `Leeds` vs `Leeds United`), it will be treated as a new club.
-- **Very little training data.** Five season-to-season transitions give about 100 rows for a 20-class problem. Small changes to the data can move clubs around a lot.
-- **Classification fits the problem poorly.** Finishing position is ordered, but the classifier treats 1st and 20th as unrelated labels. Regressing on points or position would probably work better.
-- **The scaler does nothing useful.** Random forests aren't affected by feature scaling, so `StandardScaler` can be removed.
-- **The promoted-club proxy is rough.** Promoted clubs get the stats of the three clubs that were just relegated, which is a different group of clubs.
-- **Leftover code.** `numpy` and `train_test_split` are imported but never used. The module docstring promises a printed comparison with the training seasons and says the hyperparameters are constants at the bottom of the file. Neither is true. It also contains a stray citation token (`【…†screenshot】`) that should be deleted.
-
-## Ideas for improvement
-
-- Add 2024/25 data and predict from the season directly before.
-- Read the real 2025/26 club list instead of hardcoding promoted clubs and truncating.
-- Add a name-normalisation map so clubs match across seasons and sources.
-- Score the prediction against the actual 2025/26 table (e.g. Spearman rank correlation or mean absolute position error).
-- Try a regression model and features such as rolling multi-season form.
